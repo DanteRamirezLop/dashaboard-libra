@@ -1934,7 +1934,7 @@ function recompute_row_discounted_price(tr) {
 }
 
 //Discounts for the "CYBER" price group:
-//Filtros (category 12): 3% each. Planes de mantenimiento (category 74): 10% each.
+//Filtros (category 12): 3% each. Planes de mantenimiento (category 74): 5% each.
 function apply_cyber_combo_discount() {
     var rows = $('table#pos_table tbody tr[data-cyber_combo="1"]');
     if (rows.length === 0) {
@@ -1943,7 +1943,7 @@ function apply_cyber_combo_discount() {
 
     rows.each(function() {
         var row = $(this);
-        var percent = row.attr('data-category_id') == '74' ? 10 : 3;
+        var percent = row.attr('data-category_id') == '74' ? 5 : 3;
         var current_amount = __read_number(row.find('input.row_discount_amount'));
         var current_type = row.find('select.row_discount_type').val();
 

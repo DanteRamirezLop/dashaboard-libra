@@ -1774,7 +1774,7 @@ class SellPosController extends Controller
                     $discount->discount_amount = 10;
                     $discount->name = 'Descuento CYBER Repuestos';
                 } elseif ($is_cyber_plan) {
-                    $discount->discount_amount = 10;
+                    $discount->discount_amount = 5;
                     $discount->name = 'Descuento CYBER Planes de mantenimiento';
                 } else {
                     $discount->discount_amount = 3;
