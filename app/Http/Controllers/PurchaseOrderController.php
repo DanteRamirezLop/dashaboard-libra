@@ -374,6 +374,7 @@ class PurchaseOrderController extends Controller
                 'total_before_tax' => 'required',
                 'location_id' => 'required',
                 'final_total' => 'required',
+                'custom_field_3' => 'required|integer|min:0|max:100',
                 'document' => 'file|max:'.(config('constants.document_size_limit') / 1000),
             ]);
 
@@ -676,6 +677,7 @@ class PurchaseOrderController extends Controller
 
             //Validate document size 
             $request->validate([
+                'custom_field_3' => 'nullable|integer|min:0|max:100',
                 'document' => 'file|max:'.(config('constants.document_size_limit') / 1000),
             ]);
 

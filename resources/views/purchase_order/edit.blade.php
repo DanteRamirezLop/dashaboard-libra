@@ -96,32 +96,7 @@
           <div class="col-sm-3 ">
               <div class="form-group">
                   {!! Form::label('custom_field_3', 'Forma de pago:*') !!}
-                  <select name="custom_field_3" id="custom_field_3" class="form-control" style="width: 100%;" required>
-                    <option value="0" @if($purchase->custom_field_3 == '0' || is_null($purchase->custom_field_3)) selected @endif>
-                        Contado
-                    </option>
-                    <option value="10" @if($purchase->custom_field_3 == '10') selected @endif>
-                        Credito 10%
-                    </option>
-                    <option value="15" @if($purchase->custom_field_3 == '15') selected @endif>
-                        Credito 15%
-                    </option>
-                    <option value="20" @if($purchase->custom_field_3 == '20') selected @endif>
-                        Credito 20%
-                    </option>
-                    <option value="30" @if($purchase->custom_field_3 == '30') selected @endif>
-                        Credito 30%
-                    </option>
-                     <option value="40" @if($purchase->custom_field_3 == '40') selected @endif>
-                        Credito 40%
-                    </option>
-                    <option value="50" @if($purchase->custom_field_3 == '50') selected @endif>
-                        Credito 50%
-                    </option>
-                     <option value="60" @if($purchase->custom_field_3 == '60') selected @endif>
-                        Credito 60%
-                    </option>
-                  </select>
+                  @include('purchase_order.partials.forma_pago_combo', ['value' => old('custom_field_3', is_null($purchase->custom_field_3) ? '0' : $purchase->custom_field_3)])
               </div>
             </div>
 
@@ -534,5 +509,6 @@
         });
     });
   </script>  
+  @include('purchase_order.partials.forma_pago_combo_js')
   @include('purchase.partials.keyboard_shortcuts')
 @endsection
