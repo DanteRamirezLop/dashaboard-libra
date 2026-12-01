@@ -1747,7 +1747,7 @@ class TransactionUtil extends Util
         $output['lines'] = [];
         $total_exempt = 0;
         if (in_array($transaction_type, ['sell', 'sales_order'])) {
-            $sell_line_relations = ['modifiers', 'sub_unit', 'warranties'];
+            $sell_line_relations = ['modifiers', 'sub_unit', 'warranties', 'combo_lines.product', 'combo_lines.variations'];
 
             if ($is_lot_number_enabled == 1) {
                 $sell_line_relations[] = 'lot_details';
@@ -2694,6 +2694,20 @@ class TransactionUtil extends Util
                     }
 
                     $line_array['modifiers'][] = $modifier_line_array;
+                }
+            }
+
+            //Productos que componen el combo: solo nombre, cantidad y precio
+            if ($line->relationLoaded('combo_lines') && $line->combo_lines->isNotEmpty()) {
+                foreach ($line->combo_lines as $combo_line) {
+                    $combo_variation = $combo_line->variations;
+
+                    $line_array['combo_items'][] = [
+                        'name' => $combo_line->product->name ?? '',
+                        'variation' => (empty($combo_variation->name) || $combo_variation->name == 'DUMMY') ? '' : $combo_variation->name,
+                        'quantity' => $this->num_f($combo_line->quantity, false, $business_details, true),
+                        'unit_price_inc_tax' => $this->num_f($combo_line->unit_price_inc_tax, false, $business_details),
+                    ];
                 }
             }
 

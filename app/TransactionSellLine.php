@@ -34,6 +34,15 @@ class TransactionSellLine extends Model
             ->where('children_type', 'modifier');
     }
 
+    /**
+     * Productos que componen un combo (líneas hijas con children_type = combo)
+     */
+    public function combo_lines()
+    {
+        return $this->hasMany(\App\TransactionSellLine::class, 'parent_sell_line_id')
+            ->where('children_type', 'combo');
+    }
+
     public function sell_line_purchase_lines()
     {
         return $this->hasMany(\App\TransactionSellLinesPurchaseLines::class, 'sell_line_id');

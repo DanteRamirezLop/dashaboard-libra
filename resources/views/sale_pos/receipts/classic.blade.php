@@ -365,6 +365,25 @@
 
 						<td class="text-center">{{$line['line_total']}}</td>
 					</tr>
+					@if(!empty($line['combo_items']))
+						@foreach($line['combo_items'] as $combo_item)
+							<tr style="font-size: 90%; color: #555;">
+								<td>&nbsp;</td>
+								<td style="padding-left: 15px;">&#8627; {{$combo_item['name']}} {{$combo_item['variation']}}</td>
+								<td class="text-center">{{$combo_item['quantity']}}</td>
+								<td class="text-center">{{$combo_item['unit_price_inc_tax']}}</td>
+								@if(!empty($receipt_details->discounted_unit_price_label))
+									<td></td>
+								@endif
+								@if(!empty($receipt_details->item_discount_label))
+									<td></td>
+								@endif
+								<td></td>
+								<td></td>
+								<td></td>
+							</tr>
+						@endforeach
+					@endif
 					@if(!empty($line['modifiers']))
 						@foreach($line['modifiers'] as $modifier)
 							<tr>
