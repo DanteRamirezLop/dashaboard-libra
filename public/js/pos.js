@@ -1933,18 +1933,39 @@ function recompute_row_discounted_price(tr) {
     pos_each_row(tr);
 }
 
-//Filtros (category 12) discount for the "CYBER" price group: 3% each.
+//Lubricantes (category 1) + Filtros (category 12) discount for the "CYBER" price group:
+//- Filtros and Lubricantes together in the cart: 5% each.
+//- Only Filtros: 3% each.
+//- Only Lubricantes: no discount.
 function apply_cyber_combo_discount() {
     var rows = $('table#pos_table tbody tr[data-cyber_combo="1"]');
     if (rows.length === 0) {
         return;
     }
 
+    var hasLubricante = rows.filter('[data-category_id="1"]').length > 0;
+    var hasFiltro = rows.filter('[data-category_id="12"]').length > 0;
+    var isCombo = hasLubricante && hasFiltro;
+
     rows.each(function() {
         var row = $(this);
-        var percent = 3;
+        var is_lubricante = row.attr('data-category_id') == '1';
         var current_amount = __read_number(row.find('input.row_discount_amount'));
         var current_type = row.find('select.row_discount_type').val();
+        var percent;
+
+        if (isCombo) {
+            percent = 5;
+        } else if (is_lubricante) {
+            //Lubricant without filters: only remove the combo 5% (e.g. the filter
+            //was removed), leave any other manual discount untouched.
+            if (current_type !== 'percentage' || current_amount !== 5) {
+                return;
+            }
+            percent = 0;
+        } else {
+            percent = 3;
+        }
 
         if (current_amount !== percent || current_type !== 'percentage') {
             __write_number(row.find('input.row_discount_amount'), percent);

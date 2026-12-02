@@ -946,7 +946,7 @@ class SellPosController extends Controller
             foreach ($sell_details as $key => $value) {
                 $variation = Variation::with('media')->findOrFail($value->variation_id);
                 $sell_details[$key]->media = $variation->media;
-                $sell_details[$key]->is_cyber_combo = $transaction->selling_price_group_id == 2 && $value->category_id == 12;
+                $sell_details[$key]->is_cyber_combo = $transaction->selling_price_group_id == 2 && in_array($value->category_id, [1, 12]);
 
                 //If modifier or combo sell line then unset
                 if (!empty($sell_details[$key]->parent_sell_line_id)) {
@@ -1719,7 +1719,10 @@ class SellPosController extends Controller
         $purchase_line_id = request()->get('purchase_line_id');
 
         $price_group = request()->input('price_group');
-        $is_cyber_combo = $price_group == 2 && $product->category_id == 12;
+        //Lubricantes (category 1) + Filtros (category 12): the final percentage depends
+        //on the whole cart and is set in pos.js (apply_cyber_combo_discount).
+        $is_cyber_combo = $price_group == 2 && in_array($product->category_id, [1, 12]);
+        $is_cyber_lubricante = $is_cyber_combo && $product->category_id == 1;
 
         $is_cyber_repuesto = false;
         if ($price_group == 2 && $product->category_id == 2) {
@@ -1772,6 +1775,9 @@ class SellPosController extends Controller
                 if ($is_cyber_repuesto) {
                     $discount->discount_amount = 10;
                     $discount->name = 'Descuento CYBER Repuestos';
+                } elseif ($is_cyber_lubricante) {
+                    $discount->discount_amount = 0;
+                    $discount->name = 'Descuento CYBER Lubricantes + Filtros';
                 } else {
                     $discount->discount_amount = 3;
                     $discount->name = 'Descuento CYBER Filtros';
