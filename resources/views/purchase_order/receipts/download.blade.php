@@ -207,10 +207,10 @@
                     $total_before_tax = 0.00;
                     $total_tax = 0.00;
                     $credit = (int)  $purchase->custom_field_3;
-                    //Detracción redondeada (sin centavos) en la moneda de la compra
-                    $percent_withholding_rounded = round($percent_withholding * $purchase->exchange_rate);
-                    //Retención redondeada (sin centavos) en la moneda de la compra
-                    $three_percent_withholding_rounded = round($three_percent_withholding * $purchase->exchange_rate);
+                    //Detracción redondeada a 2 decimales en la moneda de la compra (1.0054 -> 1.01, 1.004 -> 1.00)
+                    $percent_withholding_rounded = round($percent_withholding * $purchase->exchange_rate, 2);
+                    //Retención redondeada a 2 decimales en la moneda de la compra
+                    $three_percent_withholding_rounded = round($three_percent_withholding * $purchase->exchange_rate, 2);
                     $total_neto = $purchase->final_total
                         - ($purchase->exchange_rate ? $three_percent_withholding_rounded / $purchase->exchange_rate : $three_percent_withholding)
                         - ($purchase->exchange_rate ? $percent_withholding_rounded / $purchase->exchange_rate : $percent_withholding);
